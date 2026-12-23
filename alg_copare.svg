@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620">
+  <defs>
+    <style>
+      .t-title { font-family: "PingFang TC", "Microsoft JhengHei", "Source Han Sans TC", "Noto Sans TC", sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-subtitle { font-family: "PingFang TC", "Microsoft JhengHei", "Source Han Sans TC", "Noto Sans TC", sans-serif; font-size: 13px; fill: #64748b; }
+      .card-t { font-family: "PingFang TC", "Microsoft JhengHei", "Source Han Sans TC", "Noto Sans TC", sans-serif; font-size: 14px; font-weight: bold; }
+      .card-d { font-family: "PingFang TC", "Microsoft JhengHei", "Source Han Sans TC", "Noto Sans TC", sans-serif; font-size: 12.5px; fill: #334155; }
+      .th-t { font-family: "PingFang TC", "Microsoft JhengHei", "Source Han Sans TC", "Noto Sans TC", sans-serif; font-size: 13.5px; font-weight: bold; fill: #1e293b; }
+      .dim-t { font-family: "PingFang TC", "Microsoft JhengHei", "Source Han Sans TC", "Noto Sans TC", sans-serif; font-size: 13px; font-weight: bold; fill: #475569; }
+      .bold-t { font-family: "PingFang TC", "Microsoft JhengHei", "Source Han Sans TC", "Noto Sans TC", sans-serif; font-size: 13px; font-weight: bold; fill: #0f172a; }
+      .desc-t { font-family: "PingFang TC", "Microsoft JhengHei", "Source Han Sans TC", "Noto Sans TC", sans-serif; font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <!-- 背景底板 -->
+  <rect width="960" height="620" fill="#f8fafc" rx="10" />
+  <rect x="20" y="20" width="920" height="580" fill="#ffffff" rx="8" stroke="#e2e8f0" stroke-width="1" />
+
+  <!-- 標題與副標題 -->
+  <text x="45" y="55" class="t-title">護理排班演算法對比：Java Timefold vs Google OR-Tools</text>
+  <text x="45" y="75" class="t-subtitle">根據排班規則類型（護理師彈性偏好 vs 法定硬性限制）與系統架構進行選型</text>
+
+  <!-- 頂部建議卡片 -->
+  <!-- Timefold 卡片 -->
+  <g transform="translate(45, 95)">
+    <rect width="415" height="64" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+    <rect width="5" height="64" rx="2" fill="#2563eb" />
+    <text x="18" y="25" class="card-t" fill="#1d4ed8">首選 Java Timefold</text>
+    <text x="18" y="47" class="card-d">主攻複雜彈性規則與護士偏好，無縫整合 Spring Boot / HIS 架構</text>
+  </g>
+
+  <!-- OR-Tools 卡片 -->
+  <g transform="translate(480, 95)">
+    <rect width="435" height="64" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
+    <rect width="5" height="64" rx="2" fill="#16a34a" />
+    <text x="18" y="25" class="card-t" fill="#15803d">首選 Google OR-Tools (CP-SAT)</text>
+    <text x="18" y="47" class="card-d">側重嚴格法定工時與硬約束極速求解，適合 Python / FastAPI 微服務</text>
+  </g>
+
+  <!-- 表格區域 -->
+  <g transform="translate(45, 175)">
+    <!-- 表頭 -->
+    <rect width="870" height="38" fill="#f1f5f9" rx="6" />
+    <text x="20" y="24" class="th-t">對比維度</text>
+    <text x="140" y="24" class="th-t">Java Timefold</text>
+    <text x="510" y="24" class="th-t">Google OR-Tools (CP-SAT)</text>
+    <line x1="0" y1="38" x2="870" y2="38" stroke="#cbd5e1" stroke-width="1" />
+
+    <!-- 維度 1: 建模方式 -->
+    <g transform="translate(0, 38)">
+      <rect width="870" height="68" fill="#ffffff" />
+      <text x="20" y="38" class="dim-t">建模方式</text>
+      <text x="140" y="28" class="bold-t">OOP 實體驅動</text>
+      <text x="140" y="48" class="desc-t">直接操作 Nurse / Shift 實體，用流式 Constraint Streams 撰寫規則</text>
+      <text x="510" y="28" class="bold-t">數學規劃模型</text>
+      <text x="510" y="48" class="desc-t">轉為矩陣與布林/整數變數，用方程式形式編碼 (solver.Add)</text>
+      <line x1="0" y1="68" x2="870" y2="68" stroke="#f1f5f9" stroke-width="1" />
+    </g>
+
+    <!-- 維度 2: 軟限制處理 -->
+    <g transform="translate(0, 106)">
+      <rect width="870" height="68" fill="#fafafa" />
+      <text x="20" y="38" class="dim-t">軟限制處理</text>
+      <text x="140" y="28" class="bold-t">原生支援極強</text>
+      <text x="140" y="48" class="desc-t">天生擅長多級評分懲罰，如「夜班公平分配」、「個人化休假偏好」</text>
+      <text x="510" y="28" class="bold-t">建模較為繁瑣</text>
+      <text x="510" y="48" class="desc-t">需手動為各項軟限制設定懲罰權重，合併進單一目標函數 (Objective)</text>
+      <line x1="0" y1="68" x2="870" y2="68" stroke="#f1f5f9" stroke-width="1" />
+    </g>
+
+    <!-- 維度 3: 求解引擎 -->
+    <g transform="translate(0, 174)">
+      <rect width="870" height="68" fill="#ffffff" />
+      <text x="20" y="38" class="dim-t">求解引擎</text>
+      <text x="140" y="28" class="bold-t">啟發式搜尋 (Metaheuristics)</text>
+      <text x="140" y="48" class="desc-t">局部搜尋演算法，在龐大解空間中持續優化軟得分，大規模排班穩定</text>
+      <text x="510" y="28" class="bold-t">C++ 核心 CP-SAT 求解器</text>
+      <text x="510" y="48" class="desc-t">基於約束規劃與 SAT 剪枝技術，求出硬約束合法解速度極快</text>
+      <line x1="0" y1="68" x2="870" y2="68" stroke="#f1f5f9" stroke-width="1" />
+    </g>
+
+    <!-- 維度 4: 維護與擴展 -->
+    <g transform="translate(0, 242)">
+      <rect width="870" height="68" fill="#fafafa" />
+      <text x="20" y="38" class="dim-t">維護與擴展</text>
+      <text x="140" y="28" class="bold-t">直觀靈活，維護成本低</text>
+      <text x="140" y="48" class="desc-t">業務規則變動時，只需增刪對應規則方法，語意清晰易懂</text>
+      <text x="510" y="28" class="bold-t">規則複雜時維護難度大</text>
+      <text x="510" y="48" class="desc-t">規則相互交織時，數學方程式程式碼晦澀抽象，除錯與排查成本較高</text>
+      <line x1="0" y1="68" x2="870" y2="68" stroke="#f1f5f9" stroke-width="1" />
+    </g>
+
+    <!-- 維度 5: 系統整合 -->
+    <g transform="translate(0, 310)">
+      <rect width="870" height="68" fill="#ffffff" />
+      <text x="20" y="38" class="dim-t">系統整合</text>
+      <text x="140" y="28" class="bold-t">企業級 Java 生態</text>
+      <text x="140" y="48" class="desc-t">開箱即用整合 Spring Boot，適合醫院 HIS / NIS 等核心後台系統</text>
+      <text x="510" y="28" class="bold-t">獨立微服務 / 腳本化</text>
+      <text x="510" y="48" class="desc-t">常用 Python / FastAPI 封裝為獨立求解服務，或輕量級容器化部署</text>
+    </g>
+
+    <!-- 外邊框 -->
+    <rect width="870" height="378" fill="none" stroke="#e2e8f0" stroke-width="1" rx="6" />
+  </g>
+</svg>
